@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <title>Conversor de Moedas</title>
+</head>
+
+<body>
+
+
+    <main>
+
+        <header>
+            <div class="logo">
+                <img src="./assets/logo.gif" alt="logo">
+            </div>
+
+        </header>
+
+
+        <section>
+            <div class="container">
+                <div class="container-setup">
+                    <label>Converter de:
+                        <br>
+                        <select class="coin-main">
+                            <option value="selecione" selected disabled> Selecione uma opção </option>
+                            <option value="real">R$ Real Brasileiro</option>
+                            <option value="dolar">US$ Dólar Americano</option>
+                            <option value="euro"> € Euro</option>
+                            <option value="libra"> £ Libra</option>
+                            <option value="bitcoin"> ₿ Bitcoin</option>
+                        </select>
+                    </label>
+
+                    <label>Converter para: <br>
+                        <select class="coin-converter">
+                            <option value="selecione" selected disabled> Selecione uma opção </option>
+                            <option value="real"> R$ Real Brasileiro</option>
+                            <option value="dolar"> US$ Dólar Americano</option>
+                            <option value="euro"> € Euro</option>
+                            <option value="libra"> £ Libra</option>
+                            <option value="bitcoin"> ₿ Bitcoin</option>
+                        </select>
+                    </label>
+
+
+                    <label>Valor: <br>
+                        <input class="input-value" type="number" placeholder="ex: 10000">
+                    </label>
+                </div>
+
+                <button type="submit" class="convert-button">Converter</button>
+
+                <div class="container-coins">
+
+                    <div class="container-content">
+
+                        <img class="input-value-flag" src="./assets/brl.png" alt="moeda-converter-de">
+                        <p class="input-value-name">Real</p>
+                        <p class="input-result-value">R$0,00</p>
+
+                        <img src="./assets/seta.png" alt="seta">
+
+                        <img class="currency-flag-converted" src="./assets/brl.png" alt="moeda-converter-para">
+                        <p class="result-name">Valor</p>
+                        <p class="result-convert">US$0.00</p>
+
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+
+</body>
+
+<script src="./scripts.js"></script>
+
+</html>

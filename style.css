@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Montserrat", sans-serif;
+    font-size: 13px;
+
+}
+
+main {
+    width: 100vw;
+    height: 100vh;
+    background: #8B51FD;
+}
+
+
+header {
+    width: 100%;
+    height: 30%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo img {
+    width: 200px;
+    border: none;
+}
+
+section {
+    width: 100%;
+    height: 70%;
+    background: #8B51FD;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.container {
+    width: 290px;
+    height: 540px;
+    background-color: rgb(196, 219, 219);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+
+}
+
+.container-setup {
+    display: flex;
+    flex-direction: column;
+}
+
+.container-setup select {
+    width: 240px;
+    height: 35px;
+    padding-left: 10px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+}
+
+.container-setup input {
+    width: 240px;
+    height: 35px;
+    padding-left: 10px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+}
+
+.convert-button {
+    width: 150px;
+    height: 30px;
+    border-radius: 20px;
+    border: none;
+    color: aliceblue;
+    background: #8B51FD;
+}
+
+.convert-button:hover {
+    opacity: 0.8;
+    cursor: pointer;
+}
+
+.container-coins {
+    width: 250px;
+    height: 290px;
+    background-color: rgb(255, 255, 255);
+    border-radius: 12px;
+    border: none;
+}
+
+.container-content {
+    width: 250px;
+    height: 290px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+
+
+@media screen and (max-width: 430px) {
+
+
+
+
+    header {
+        display: none;
+    }
+
+    section {
+        width: 100%;
+        height: 100%;
+        background: #8B51FD;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+    }
+
+    .container {
+        width: 100vw;
+        height: 100vh;
+        border-radius: 0px;
+    }
+
+    .container-setup select {
+        width: 90vw;
+        height: 8vh;
+        font-size: 24px;
+    }
+
+    .container-setup input {
+        width: 90vw;
+        height: 8vh;
+        font-size: 24px;
+    }
+
+    .convert-button {
+        width: 90vw;
+        height: 8vh;
+        font-size: 24px;
+    }
+
+
+    .container-coins {
+        width: 90vw;
+        height: 40vh;
+        background-color: rgb(255, 255, 255);
+        border-radius: 12px;
+        border: none;
+    }
+
+    .container-content {
+        width: 90vw;
+        height: 40vh;
+    }
+
+
+}

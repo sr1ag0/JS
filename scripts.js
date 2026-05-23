@@ -44,13 +44,10 @@ function convertValue() {
     const resultValue = document.querySelector(".input-result-value");
     const resultConvert = document.querySelector(".result-convert");
 
-    if (
-        !inputValue ||
-        coinMain === "selecione" ||
-        coinConverter === "selecione"
-    ) {
-        resultValue.innerHTML = "R$ 0,00";
-        resultConvert.innerHTML = "R$ 0,00";
+    if (!inputValue || coinMain === "selecione" || coinConverter === "selecione") {
+
+        resultValue.innerHTML = "0,00";
+        resultConvert.innerHTML = "0,00";
         return;
     }
 

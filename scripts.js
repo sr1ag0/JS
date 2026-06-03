@@ -1,42 +1,13 @@
-const realToDay = {
-    real: 1,
-    dolar: 0.20,
-    euro: 0.17,
-    libra: 0.15,
-    bitcoin: 380303
-};
 
-const dolarToDay = {
-    real: 5.19,
-    dolar: 1,
-    euro: 0.86,
-    libra: 0.74,
-    bitcoin: 73300
-};
-const euroToDay = {
-    real: 5.86,
-    dolar: 1.16,
-    euro: 1,
-    libra: 0.86,
-    bitcoin: 62800
-};
-const libraToDay = {
-    real: 6.78,
-    dolar: 1.35,
-    euro: 1.17,
-    libra: 1,
-    bitcoin: 53700
-};
-const bitcoinToDay = {
-    real: 0.0000026,
-    dolar: 0.000013,
-    euro: 0.000015,
-    libra: 0.000014,
-    bitcoin: 1
-};
 const convertButton = document.querySelector(".convert-button");
 
-function convertValue() {
+async function convertValue() {
+
+    const cotacaoBRL = await fetch("https://economia.awesomeapi.com.br/last/USD-BRL,EUR-BRL,GBP-BRL,BTC-BRL").then(response => response.json());
+    const cotacaoUSD = await fetch("https://economia.awesomeapi.com.br/last/BRL-USD,EUR-USD,GBP-USD,BTC-USD").then(response => response.json());
+    const cotacaoEUR = await fetch("https://economia.awesomeapi.com.br/last/BRL-EUR,USD-EUR,GBP-EUR,BTC-EUR").then(response => response.json());
+    const cotacaoGBP = await fetch("https://economia.awesomeapi.com.br/last/BRL-GBP,USD-GBP,GBP-USD,BTC-GBP").then(response => response.json());
+    const cotacaoBTC = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=brl,usd,gbp,eur").then(response => response.json());
 
     const coinMain = document.querySelector(".coin-main").value;
     const coinConverter = document.querySelector(".coin-converter").value;
@@ -72,22 +43,22 @@ function convertValue() {
             resultConvert.innerHTML = new Intl.NumberFormat("en-US", {
                 style: "currency",
                 currency: "USD"
-            }).format(inputValue / dolarToDay.real);
+            }).format(inputValue / cotacaoBRL.USDBRL.high);
         }
         if (coinConverter === "euro") {
             resultConvert.innerHTML = new Intl.NumberFormat("en-US", {
                 style: "currency",
                 currency: "EUR"
-            }).format(inputValue / euroToDay.real);
+            }).format(inputValue / cotacaoBRL.EURBRL.high);
         }
         if (coinConverter === "libra") {
             resultConvert.innerHTML = new Intl.NumberFormat("en-GB", {
                 style: "currency",
                 currency: "GBP"
-            }).format(inputValue / libraToDay.real);;
+            }).format(inputValue / cotacaoBRL.GBPBRL.high);
         }
         if (coinConverter === "bitcoin") {
-            resultConvert.innerHTML = "₿ " + (inputValue * bitcoinToDay.real).toFixed(8);
+            resultConvert.innerHTML = "₿ " + (inputValue / cotacaoBRL.BTCBRL.high).toFixed(8);
         }
 
 
@@ -107,7 +78,7 @@ function convertValue() {
             resultConvert.innerHTML = new Intl.NumberFormat("pt-BR", {
                 style: "currency",
                 currency: "BRL"
-            }).format(inputValue * dolarToDay.real)
+            }).format(inputValue / cotacaoUSD.BRLUSD.high)
         }
         if (coinConverter === "dolar") {
             resultConvert.innerHTML = new Intl.NumberFormat("en-US", {
@@ -120,7 +91,7 @@ function convertValue() {
             resultConvert.innerHTML = new Intl.NumberFormat("en-UK", {
                 style: "currency",
                 currency: "EUR"
-            }).format(inputValue * euroToDay.dolar)
+            }).format(inputValue / cotacaoUSD.EURUSD.high)
 
         }
         if (coinConverter === "libra") {
@@ -128,10 +99,10 @@ function convertValue() {
             resultConvert.innerHTML = new Intl.NumberFormat("en-UK", {
                 style: "currency",
                 currency: "EUR"
-            }).format(inputValue * libraToDay.dolar)
+            }).format(inputValue / cotacaoUSD.GBPUSD.high)
         }
         if (coinConverter === "bitcoin") {
-            resultConvert.innerHTML = "₿ " + (inputValue * bitcoinToDay.dolar).toFixed(8);
+            resultConvert.innerHTML = "₿ " + (inputValue / cotacaoUSD.BTCUSD.high).toFixed(8);
         }
 
     }
@@ -150,13 +121,13 @@ function convertValue() {
             resultConvert.innerHTML = new Intl.NumberFormat("pt-BR", {
                 style: "currency",
                 currency: "BRL"
-            }).format(inputValue * euroToDay.real)
+            }).format(inputValue / cotacaoEUR.BRLEUR.high)
         }
         if (coinConverter === "dolar") {
             resultConvert.innerHTML = new Intl.NumberFormat("en-US", {
                 style: "currency",
                 currency: "USD"
-            }).format(inputValue * dolarToDay.euro)
+            }).format(inputValue / cotacaoEUR.USDEUR.high)
 
         }
         if (coinConverter === "euro") {
@@ -171,10 +142,10 @@ function convertValue() {
             resultConvert.innerHTML = new Intl.NumberFormat("en-UK", {
                 style: "currency",
                 currency: "GBP"
-            }).format(inputValue * libraToDay.euro)
+            }).format(inputValue / cotacaoEUR.GBPEUR.high)
         }
         if (coinConverter === "bitcoin") {
-            resultConvert.innerHTML = "₿ " + (inputValue * bitcoinToDay.euro).toFixed(8);
+            resultConvert.innerHTML = "₿ " + (inputValue / cotacaoBTC.EURBTC.high).toFixed(8);
         }
 
     }
@@ -194,20 +165,20 @@ function convertValue() {
             resultConvert.innerHTML = new Intl.NumberFormat("pt-BR", {
                 style: "currency",
                 currency: "BRL"
-            }).format(inputValue * libraToDay.real)
+            }).format(inputValue / cotacaoGBP.BRLGBP.high)
         }
         if (coinConverter === "dolar") {
             resultConvert.innerHTML = new Intl.NumberFormat("en-US", {
                 style: "currency",
                 currency: "USD"
-            }).format(inputValue * dolarToDay.libra)
+            }).format(inputValue / cotacaoGBP.USDGBP.high)
 
         }
         if (coinConverter === "euro") {
             resultConvert.innerHTML = new Intl.NumberFormat("en-UK", {
                 style: "currency",
                 currency: "EUR"
-            }).format(inputValue * euroToDay.libra)
+            }).format(inputValue / cotacaoGBP.EURGBP.high)
 
         }
         if (coinConverter === "libra") {
@@ -218,7 +189,7 @@ function convertValue() {
             }).format(inputValue)
         }
         if (coinConverter === "bitcoin") {
-            resultConvert.innerHTML = "₿ " + (inputValue * bitcoinToDay.libra).toFixed(8);
+            resultConvert.innerHTML = "₿ " + (inputValue / cotacaoGBP.BTCGBP.high).toFixed(8);
         }
 
     }
@@ -235,20 +206,20 @@ function convertValue() {
             resultConvert.innerHTML = new Intl.NumberFormat("pt-BR", {
                 style: "currency",
                 currency: "BRL"
-            }).format(inputValue * realToDay.bitcoin)
+            }).format(inputValue * cotacaoBTC.bitcoin.brl)
         }
         if (coinConverter === "dolar") {
             resultConvert.innerHTML = new Intl.NumberFormat("en-US", {
                 style: "currency",
                 currency: "USD"
-            }).format(inputValue * dolarToDay.bitcoin)
+            }).format(inputValue * cotacaoBTC.bitcoin.usd)
 
         }
         if (coinConverter === "euro") {
             resultConvert.innerHTML = new Intl.NumberFormat("en-UK", {
                 style: "currency",
                 currency: "EUR"
-            }).format(inputValue * euroToDay.bitcoin)
+            }).format(inputValue * cotacaoBTC.bitcoin.eur)
 
         }
         if (coinConverter === "libra") {
@@ -256,7 +227,8 @@ function convertValue() {
             resultConvert.innerHTML = new Intl.NumberFormat("en-UK", {
                 style: "currency",
                 currency: "GBP"
-            }).format(inputValue * libraToDay.bitcoin)
+            }).format(inputValue * cotacaoBTC.bitcoin.gbp)
+
         }
         if (coinConverter === "bitcoin") {
             resultConvert.innerHTML = "₿ " + (inputValue);
